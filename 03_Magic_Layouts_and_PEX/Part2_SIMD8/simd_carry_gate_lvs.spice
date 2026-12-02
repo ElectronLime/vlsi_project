@@ -1,0 +1,28 @@
+* NGSPICE file created from simd_carry_gate.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt ks_nand_u55 a b y vdd vss
+M1000 vss b a_1_n19# Gnd nfet w=0.99u l=0.18u
++  ad=0.4455p pd=2.88u as=0.3564p ps=1.71u
+M1001 vdd a y vdd pfet w=0.99u l=0.18u
++  ad=0.3564p pd=1.71u as=0.4455p ps=2.88u
+M1002 y b vdd vdd pfet w=0.99u l=0.18u
++  ad=0.4455p pd=2.88u as=0.3564p ps=1.71u
+M1003 a_1_n19# a y Gnd nfet w=0.99u l=0.18u
++  ad=0.3564p pd=1.71u as=0.4455p ps=2.88u
+.ends
+
+.subckt ks_inv_u4 a y vdd vss
+M1000 y a vdd vdd pfet w=0.72u l=0.18u
++  ad=0.324p pd=2.34u as=0.324p ps=2.34u
+M1001 y a vss Gnd nfet w=0.36u l=0.18u
++  ad=0.162p pd=1.62u as=0.162p ps=1.62u
+.ends
+
+.subckt simd_carry_gate clo mode chi vdd vss
+XXmask clo Xmode/y Xmask/y vdd vss ks_nand_u55
+XXdrive Xmask/y chi vdd vss ks_inv_u4
+XXmode mode Xmode/y vdd vss ks_inv_u4
+.ends
+

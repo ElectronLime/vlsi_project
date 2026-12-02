@@ -1,0 +1,40 @@
+* Positive-edge flip-flop with two static latches.
+.subckt dff d clk q vdd vss params: OUT_N=20
+Xck clk cb vdd vss inv WN={6*LAMBDA*FF_SCALE} WP={12*LAMBDA*FF_SCALE}
+
+* Master input and feedback transmission gates (transparent when CLK=0).
+Mmin mx cb d vss CMOSN W={8*LAMBDA*FF_SCALE} L={Lmin}
++ AS={5*(8*LAMBDA*FF_SCALE)*LAMBDA} PS={10*LAMBDA+2*(8*LAMBDA*FF_SCALE)}
++ AD={5*(8*LAMBDA*FF_SCALE)*LAMBDA} PD={10*LAMBDA+2*(8*LAMBDA*FF_SCALE)}
+Mmip mx clk d vdd CMOSP W={16*LAMBDA*FF_SCALE} L={Lmin}
++ AS={5*(16*LAMBDA*FF_SCALE)*LAMBDA} PS={10*LAMBDA+2*(16*LAMBDA*FF_SCALE)}
++ AD={5*(16*LAMBDA*FF_SCALE)*LAMBDA} PD={10*LAMBDA+2*(16*LAMBDA*FF_SCALE)}
+Mmfn mx clk mq vss CMOSN W={8*LAMBDA*FF_SCALE} L={Lmin}
++ AS={5*(8*LAMBDA*FF_SCALE)*LAMBDA} PS={10*LAMBDA+2*(8*LAMBDA*FF_SCALE)}
++ AD={5*(8*LAMBDA*FF_SCALE)*LAMBDA} PD={10*LAMBDA+2*(8*LAMBDA*FF_SCALE)}
+Mmfp mx cb mq vdd CMOSP W={16*LAMBDA*FF_SCALE} L={Lmin}
++ AS={5*(16*LAMBDA*FF_SCALE)*LAMBDA} PS={10*LAMBDA+2*(16*LAMBDA*FF_SCALE)}
++ AD={5*(16*LAMBDA*FF_SCALE)*LAMBDA} PD={10*LAMBDA+2*(16*LAMBDA*FF_SCALE)}
+
+* Master latch inverters.
+Xm1 mx mb vdd vss inv WN={10*LAMBDA*FF_SCALE} WP={20*LAMBDA*FF_SCALE}
+Xm2 mb mq vdd vss inv WN={6*LAMBDA*FF_SCALE} WP={12*LAMBDA*FF_SCALE}
+
+* Slave input and feedback transmission gates (transparent when CLK=1).
+Msin sx clk mb vss CMOSN W={8*LAMBDA*FF_SCALE} L={Lmin}
++ AS={5*(8*LAMBDA*FF_SCALE)*LAMBDA} PS={10*LAMBDA+2*(8*LAMBDA*FF_SCALE)}
++ AD={5*(8*LAMBDA*FF_SCALE)*LAMBDA} PD={10*LAMBDA+2*(8*LAMBDA*FF_SCALE)}
+Msip sx cb mb vdd CMOSP W={16*LAMBDA*FF_SCALE} L={Lmin}
++ AS={5*(16*LAMBDA*FF_SCALE)*LAMBDA} PS={10*LAMBDA+2*(16*LAMBDA*FF_SCALE)}
++ AD={5*(16*LAMBDA*FF_SCALE)*LAMBDA} PD={10*LAMBDA+2*(16*LAMBDA*FF_SCALE)}
+Msfn sx cb qb vss CMOSN W={8*LAMBDA*FF_SCALE} L={Lmin}
++ AS={5*(8*LAMBDA*FF_SCALE)*LAMBDA} PS={10*LAMBDA+2*(8*LAMBDA*FF_SCALE)}
++ AD={5*(8*LAMBDA*FF_SCALE)*LAMBDA} PD={10*LAMBDA+2*(8*LAMBDA*FF_SCALE)}
+Msfp sx clk qb vdd CMOSP W={16*LAMBDA*FF_SCALE} L={Lmin}
++ AS={5*(16*LAMBDA*FF_SCALE)*LAMBDA} PS={10*LAMBDA+2*(16*LAMBDA*FF_SCALE)}
++ AD={5*(16*LAMBDA*FF_SCALE)*LAMBDA} PD={10*LAMBDA+2*(16*LAMBDA*FF_SCALE)}
+
+* Slave output and feedback inverters.
+Xs1 sx q vdd vss inv WN={OUT_N*LAMBDA*FF_SCALE} WP={2*OUT_N*LAMBDA*FF_SCALE}
+Xs2 q qb vdd vss inv WN={6*LAMBDA*FF_SCALE} WP={12*LAMBDA*FF_SCALE}
+.ends dff

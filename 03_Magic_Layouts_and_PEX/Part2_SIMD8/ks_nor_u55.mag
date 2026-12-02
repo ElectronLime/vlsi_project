@@ -1,0 +1,69 @@
+magic
+tech scmos
+magscale 1 2
+timestamp 1796130846
+<< checkpaint >>
+rect -534 -534 534 534
+<< nwell >>
+rect -8 10 62 88
+<< ntransistor >>
+rect 14 -15 18 -4
+rect 36 -15 40 -4
+<< ptransistor >>
+rect 14 22 18 66
+rect 36 22 40 66
+<< ndiffusion >>
+rect 12 -15 14 -4
+rect 18 -15 20 -4
+rect 28 -15 36 -4
+rect 40 -15 42 -4
+<< pdiffusion >>
+rect 12 22 14 66
+rect 18 22 36 66
+rect 40 22 42 66
+<< ndcontact >>
+rect 4 -15 12 -4
+rect 20 -15 28 -4
+rect 42 -15 50 -4
+<< pdcontact >>
+rect 4 22 12 66
+rect 42 22 50 66
+<< psubstratepcontact >>
+rect -2 -31 56 -23
+<< nsubstratencontact >>
+rect -2 74 56 82
+<< polysilicon >>
+rect 14 66 18 72
+rect 36 66 40 72
+rect 14 10 18 22
+rect 16 2 18 10
+rect 14 -4 18 2
+rect 36 10 40 22
+rect 36 -4 40 2
+rect 14 -21 18 -15
+rect 36 -21 40 -15
+<< polycontact >>
+rect 8 2 16 10
+rect 36 2 44 10
+<< metal1 >>
+rect -8 74 -2 82
+rect 56 74 62 82
+rect 42 66 50 74
+rect 4 16 30 22
+rect 22 -4 30 16
+rect 4 -23 12 -15
+rect 42 -23 50 -15
+rect -8 -31 -2 -23
+rect 56 -31 62 -23
+<< labels >>
+rlabel nsubstratencontact 26 78 26 78 0 vdd
+port 4 nsew default bidirectional
+rlabel psubstratepcontact 26 -27 26 -27 0 vss
+port 5 nsew default bidirectional
+rlabel polycontact 12 6 12 6 0 a
+port 1 nsew default input
+rlabel polycontact 40 6 40 6 0 b
+port 2 nsew default input
+rlabel metal1 26 12 26 12 0 y
+port 3 nsew default output
+<< end >>

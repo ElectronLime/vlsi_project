@@ -1,0 +1,57 @@
+* Registered SIMD simulation: mode_switch @ T=1500.0ps (0.6667 GHz)
+.include "../../02_Models_and_Subcircuits/TSMC_180nm.txt"
+.include "../../03_Magic_Layouts_and_PEX/Part2_SIMD8/simd8_reg_clean_pex.inc"
+Vvdd Vdd 0 DC 1.8
+Vvss_tie vss 0 DC 0
+
+Xdut a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin mode clk s0 s1 s2 s3 s4 s5 s6 s7 clo cout Vdd vss simd8_registered
+
+* External inverter loads: Wp=20L (1.80u), Wn=10L (0.90u), L=2L (0.18u)
+Vvdd_load vdd_load 0 DC 1.8
+Mp_ld_s0 ld_s0 s0 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s0 ld_s0 s0 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s1 ld_s1 s1 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s1 ld_s1 s1 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s2 ld_s2 s2 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s2 ld_s2 s2 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s3 ld_s3 s3 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s3 ld_s3 s3 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s4 ld_s4 s4 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s4 ld_s4 s4 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s5 ld_s5 s5 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s5 ld_s5 s5 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s6 ld_s6 s6 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s6 ld_s6 s6 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s7 ld_s7 s7 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s7 ld_s7 s7 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_clo ld_clo clo vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_clo ld_clo clo 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_cout ld_cout cout vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_cout ld_cout cout 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+
+Vclk clk 0 PULSE(0 1.8 750.00p 40.0p 40.0p 710.00p 1500.00p)
+V_a0 a0 0 PWL(0.0000p 0.00 1575.0000p 0.00 1615.0000p 1.80 13575.0000p 1.80 13615.0000p 0.00)
+V_a1 a1 0 PWL(0.0000p 0.00 1575.0000p 0.00 1615.0000p 1.80 10575.0000p 1.80 10615.0000p 0.00)
+V_a2 a2 0 PWL(0.0000p 0.00 1575.0000p 0.00 1615.0000p 1.80 13575.0000p 1.80 13615.0000p 0.00)
+V_a3 a3 0 PWL(0.0000p 0.00 1575.0000p 0.00 1615.0000p 1.80 10575.0000p 1.80 10615.0000p 0.00)
+V_a4 a4 0 PWL(0.0000p 0.00 1575.0000p 0.00 1615.0000p 1.80 4575.0000p 1.80 4615.0000p 0.00 7575.0000p 0.00 7615.0000p 1.80 13575.0000p 1.80 13615.0000p 0.00)
+V_a5 a5 0 PWL(0.0000p 0.00 1575.0000p 0.00 1615.0000p 1.80 4575.0000p 1.80 4615.0000p 0.00 7575.0000p 0.00 7615.0000p 1.80 10575.0000p 1.80 10615.0000p 0.00)
+V_a6 a6 0 PWL(0.0000p 0.00 1575.0000p 0.00 1615.0000p 1.80 4575.0000p 1.80 4615.0000p 0.00 7575.0000p 0.00 7615.0000p 1.80 13575.0000p 1.80 13615.0000p 0.00)
+V_a7 a7 0 PWL(0.0000p 0.00 1575.0000p 0.00 1615.0000p 1.80 4575.0000p 1.80 4615.0000p 0.00)
+V_b0 b0 0 PWL(0.0000p 0.00 4575.0000p 0.00 4615.0000p 1.80 7575.0000p 1.80 7615.0000p 0.00)
+V_b1 b1 0 PWL(0.0000p 0.00 10575.0000p 0.00 10615.0000p 1.80 13575.0000p 1.80 13615.0000p 0.00)
+V_b2 b2 0 PWL(0.0000p 0.00)
+V_b3 b3 0 PWL(0.0000p 0.00 10575.0000p 0.00 10615.0000p 1.80 13575.0000p 1.80 13615.0000p 0.00)
+V_b4 b4 0 PWL(0.0000p 0.00)
+V_b5 b5 0 PWL(0.0000p 0.00 10575.0000p 0.00 10615.0000p 1.80 13575.0000p 1.80 13615.0000p 0.00)
+V_b6 b6 0 PWL(0.0000p 0.00)
+V_b7 b7 0 PWL(0.0000p 0.00 10575.0000p 0.00 10615.0000p 1.80 13575.0000p 1.80 13615.0000p 0.00)
+V_cin cin 0 PWL(0.0000p 0.00 1575.0000p 0.00 1615.0000p 1.80 4575.0000p 1.80 4615.0000p 0.00 7575.0000p 0.00 7615.0000p 1.80 13575.0000p 1.80 13615.0000p 0.00)
+V_mode mode 0 PWL(0.0000p 0.00 3075.0000p 0.00 3115.0000p 1.80 4575.0000p 1.80 4615.0000p 0.00 6075.0000p 0.00 6115.0000p 1.80 7575.0000p 1.80 7615.0000p 0.00 9075.0000p 0.00 9115.0000p 1.80 12075.0000p 1.80 12115.0000p 0.00)
+.tran 20.00p 18000.0p
+.control
+run
+wrdata ../../05_Outputs/Part2_SIMD8_Bench_Results/tmp_reg_mode_switch.dat v(clk) v(mode) v(cin) v(s0) v(s1) v(s2) v(s3) v(s4) v(s5) v(s6) v(s7) v(clo) v(cout)
+quit
+.endc
+.end

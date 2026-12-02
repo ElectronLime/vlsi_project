@@ -1,0 +1,76 @@
+* Critical path delay & waveform benchmark for direct
+.include "../../02_Models_and_Subcircuits/TSMC_180nm.txt"
+.include "../../03_Magic_Layouts_and_PEX/Part2_SIMD8/simd8_direct_clean_pex.inc"
+Vvdd Vdd 0 DC 1.8
+Vvss_tie vss 0 DC 0
+Xdut a0 a1 a2 a3 a4 a5 a6 a7 b0 b1 b2 b3 b4 b5 b6 b7 cin mode s0 s1 s2 s3 s4 s5 s6 s7 clo cout Vdd vss simd8_direct
+* External inverter loads: Wp=20L (1.80u), Wn=10L (0.90u), L=2L (0.18u)
+Vvdd_load vdd_load 0 DC 1.8
+Mp_ld_s0 ld_s0 s0 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s0 ld_s0 s0 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s1 ld_s1 s1 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s1 ld_s1 s1 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s2 ld_s2 s2 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s2 ld_s2 s2 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s3 ld_s3 s3 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s3 ld_s3 s3 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s4 ld_s4 s4 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s4 ld_s4 s4 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s5 ld_s5 s5 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s5 ld_s5 s5 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s6 ld_s6 s6 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s6 ld_s6 s6 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_s7 ld_s7 s7 vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_s7 ld_s7 s7 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_clo ld_clo clo vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_clo ld_clo clo 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+Mp_ld_cout ld_cout cout vdd_load vdd_load CMOSP w=1.80u l=0.18u ad=0.81p pd=4.50u as=0.81p ps=4.50u
+Mn_ld_cout ld_cout cout 0 0 CMOSN w=0.90u l=0.18u ad=0.405p pd=2.70u as=0.405p ps=2.70u
+V_a0 a0 0 PWL(0.0000n 1.80 12.0000n 1.80 12.0500n 0.00 14.0000n 0.00 14.0500n 1.80 18.0000n 1.80 18.0500n 0.00 22.0000n 0.00 22.0500n 1.80)
+V_a1 a1 0 PWL(0.0000n 1.80)
+V_a2 a2 0 PWL(0.0000n 1.80)
+V_a3 a3 0 PWL(0.0000n 1.80)
+V_a4 a4 0 PWL(0.0000n 1.80 24.0000n 1.80 24.0500n 0.00 26.0000n 0.00 26.0500n 1.80 30.0000n 1.80 30.0500n 0.00 34.0000n 0.00 34.0500n 1.80)
+V_a5 a5 0 PWL(0.0000n 1.80)
+V_a6 a6 0 PWL(0.0000n 1.80)
+V_a7 a7 0 PWL(0.0000n 1.80 8.0000n 1.80 8.0500n 0.00 12.0000n 0.00 12.0500n 1.80 20.0000n 1.80 20.0500n 0.00 24.0000n 0.00 24.0500n 1.80 32.0000n 1.80 32.0500n 0.00)
+V_b0 b0 0 PWL(0.0000n 0.00 12.0000n 0.00 12.0500n 1.80 24.0000n 1.80 24.0500n 0.00)
+V_b1 b1 0 PWL(0.0000n 0.00)
+V_b2 b2 0 PWL(0.0000n 0.00)
+V_b3 b3 0 PWL(0.0000n 0.00)
+V_b4 b4 0 PWL(0.0000n 0.00 24.0000n 0.00 24.0500n 1.80)
+V_b5 b5 0 PWL(0.0000n 0.00)
+V_b6 b6 0 PWL(0.0000n 0.00)
+V_b7 b7 0 PWL(0.0000n 0.00)
+V_cin cin 0 PWL(0.0000n 0.00 2.0000n 0.00 2.0500n 1.80 6.0000n 1.80 6.0500n 0.00 10.0000n 0.00 10.0500n 1.80 12.0000n 1.80 12.0500n 0.00)
+V_mode mode 0 PWL(0.0000n 0.00)
+.tran 1p 38n
+.meas tran tpd_cin_clo_r  TRIG v(cin) VAL=0.9 TD=1.5n RISE=1  TARG v(clo)  VAL=0.9 TD=1.5n RISE=1
+.meas tran tpd_cin_clo_f  TRIG v(cin) VAL=0.9 TD=5.5n FALL=1  TARG v(clo)  VAL=0.9 TD=5.5n FALL=1
+.meas tran tpd_cin_s3_f   TRIG v(cin) VAL=0.9 TD=1.5n RISE=1  TARG v(s3)   VAL=0.9 TD=1.5n FALL=1
+.meas tran tpd_cin_s3_r   TRIG v(cin) VAL=0.9 TD=5.5n FALL=1  TARG v(s3)   VAL=0.9 TD=5.5n RISE=1
+.meas tran tpd_a0_clo_r   TRIG v(a0)  VAL=0.9 TD=13.5n RISE=1 TARG v(clo)  VAL=0.9 TD=13.5n RISE=1
+.meas tran tpd_a0_clo_f   TRIG v(a0)  VAL=0.9 TD=17.5n FALL=1 TARG v(clo)  VAL=0.9 TD=17.5n FALL=1
+.meas tran tpd_a0_s3_f    TRIG v(a0)  VAL=0.9 TD=13.5n RISE=1 TARG v(s3)   VAL=0.9 TD=13.5n FALL=1
+.meas tran tpd_a0_s3_r    TRIG v(a0)  VAL=0.9 TD=17.5n FALL=1 TARG v(s3)   VAL=0.9 TD=17.5n RISE=1
+.meas tran tpd_a4_s7_f    TRIG v(a4)  VAL=0.9 TD=25.5n RISE=1 TARG v(s7)   VAL=0.9 TD=25.5n FALL=1
+.meas tran tpd_a4_cout_r  TRIG v(a4)  VAL=0.9 TD=25.5n RISE=1 TARG v(cout) VAL=0.9 TD=25.5n RISE=1
+.meas tran tpd_a4_s7_r1   TRIG v(a4)  VAL=0.9 TD=29.5n FALL=1 TARG v(s7)   VAL=0.9 TD=29.5n RISE=1
+.meas tran tpd_a4_cout_f  TRIG v(a4)  VAL=0.9 TD=29.5n FALL=1 TARG v(cout) VAL=0.9 TD=29.5n FALL=1
+.meas tran tpd_a4_s7_r2   TRIG v(a4)  VAL=0.9 TD=33.5n RISE=1 TARG v(s7)   VAL=0.9 TD=33.5n RISE=1
+.meas tran tpd_cin_s7_f   TRIG v(cin) VAL=0.9 TD=1.5n RISE=1  TARG v(s7)   VAL=0.9 TD=1.5n FALL=1
+.meas tran tpd_cin_cout_r TRIG v(cin) VAL=0.9 TD=1.5n RISE=1  TARG v(cout) VAL=0.9 TD=1.5n RISE=1
+.meas tran tpd_cin_s7_r1  TRIG v(cin) VAL=0.9 TD=5.5n FALL=1  TARG v(s7)   VAL=0.9 TD=5.5n RISE=1
+.meas tran tpd_cin_cout_f TRIG v(cin) VAL=0.9 TD=5.5n FALL=1  TARG v(cout) VAL=0.9 TD=5.5n FALL=1
+.meas tran tpd_cin_s7_r2  TRIG v(cin) VAL=0.9 TD=9.5n RISE=1  TARG v(s7)   VAL=0.9 TD=9.5n RISE=1
+.meas tran tpd_a0_s7_f    TRIG v(a0)  VAL=0.9 TD=13.5n RISE=1 TARG v(s7)   VAL=0.9 TD=13.5n FALL=1
+.meas tran tpd_a0_cout_r  TRIG v(a0)  VAL=0.9 TD=13.5n RISE=1 TARG v(cout) VAL=0.9 TD=13.5n RISE=1
+.meas tran tpd_a0_s7_r1   TRIG v(a0)  VAL=0.9 TD=17.5n FALL=1 TARG v(s7)   VAL=0.9 TD=17.5n RISE=1
+.meas tran tpd_a0_cout_f  TRIG v(a0)  VAL=0.9 TD=17.5n FALL=1 TARG v(cout) VAL=0.9 TD=17.5n FALL=1
+.meas tran tpd_a0_s7_r2   TRIG v(a0)  VAL=0.9 TD=21.5n RISE=1 TARG v(s7)   VAL=0.9 TD=21.5n RISE=1
+.control
+run
+wrdata ../../05_Outputs/Part2_SIMD8_Bench_Results/wave_comb_direct.dat v(cin) v(a0) v(a4) v(clo) v(s3) v(s7) v(cout)
+quit
+.endc
+.end

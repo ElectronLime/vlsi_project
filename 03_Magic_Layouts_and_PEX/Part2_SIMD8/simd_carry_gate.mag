@@ -1,0 +1,64 @@
+magic
+tech scmos
+timestamp 1796143738
+<< checkpaint >>
+rect -67 -57 159 120
+rect -39 -67 129 -57
+<< nwell >>
+rect 0 28 92 53
+rect 28 25 62 28
+<< metal1 >>
+rect 0 46 92 50
+rect 6 26 11 30
+rect 14 25 18 30
+rect 41 19 46 26
+rect 51 22 57 27
+rect 72 25 79 30
+rect 82 25 84 30
+rect 0 4 4 14
+rect 88 4 92 14
+rect 0 0 92 4
+<< m2contact >>
+rect 1 26 6 31
+rect 18 25 23 30
+rect 57 22 62 27
+rect 67 25 72 30
+rect 84 25 89 30
+rect 41 14 46 19
+<< metal2 >>
+rect 56 34 72 39
+rect -6 26 1 31
+rect 67 30 72 34
+rect 18 9 23 25
+rect 89 25 98 30
+rect 38 14 41 19
+rect 57 9 62 22
+rect 18 4 62 9
+<< m3contact >>
+rect 33 14 38 19
+<< metal3 >>
+rect -6 14 33 19
+use ks_inv_u4  Xdrive
+timestamp 1796130846
+transform 1 0 37 0 1 18
+box 31 -8 55 35
+use ks_nand_u55  Xmask
+timestamp 1796130846
+transform 1 0 40 0 1 27
+box -12 -27 22 26
+use ks_inv_u4  Xmode
+timestamp 1796130846
+transform 1 0 -31 0 1 18
+box 31 -8 55 35
+<< labels >>
+rlabel metal3 -6 14 0 19 0 clo
+port 1 nsew default input
+rlabel metal2 -6 26 0 31 0 mode
+port 2 nsew default input
+rlabel metal2 92 25 98 30 0 chi
+port 3 nsew default output
+rlabel metal1 30 46 40 50 0 vdd
+port 4 nsew default bidirectional
+rlabel metal1 30 0 40 4 0 vss
+port 5 nsew default bidirectional
+<< end >>
